@@ -19,5 +19,5 @@ app.get("/", (req, res) => {
 const PORT = 3000;
 
 app.listen(PORT, ()=> {
-    console.log(`Api rodando em https://localhost:${PORT}/Livros`);
+    console.log(`Api rodando em http://localhost:${PORT}/Livros`);
 });
