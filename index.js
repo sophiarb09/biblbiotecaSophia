@@ -1,13 +1,11 @@
 const express = require('express');
-
-const livrosRoutes = require('./src/routes/livros.routes');
-
 const app = express();
+const rotas = require("./src/routes/index.routes");
 
 app.use(express.json());
+app.use(rotas)
 
 //Registro das notas
-app.use('/Livros', livrosRoutes);
 
 app.get("/", (req, res) => {
     res.json({
@@ -19,5 +17,5 @@ app.get("/", (req, res) => {
 const PORT = 3000;
 
 app.listen(PORT, ()=> {
-    console.log(`Api rodando em http://localhost:${PORT}/Livros`);
+    console.log(`Api rodando em http://localhost:${PORT}`);
 });
