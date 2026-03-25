@@ -23,7 +23,7 @@
         };
         
         const buscarUsuarioPorId = async (id) => {
-                const usuario = acervo.find((user) => user.id === Number(id));
+                const usuario = usuarios.find((user) => user.id === Number(id));
                 return usuario || null ;
             }
         

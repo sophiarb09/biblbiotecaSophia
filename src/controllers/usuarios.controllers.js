@@ -2,7 +2,7 @@
 
     const listarUsuarios = async (req, res) => {
         try {
-            const usuarios = await usuariosServices.listarTodosusuarios();
+            const usuarios = await usuariosServices.listarTodosUsuarios();
             res.status(200).json({ total: usuarios.length, usuarios})
         } catch (error) {
             res.status(500).json({ erro: "Erro interno ao buscar os usuarios"})
@@ -14,7 +14,7 @@
         //Extrai o parâmetro da URL - essa é a responsabilidade de Controle
         try {
             const {id} = req.params;
-            const usuarios = await usuariosServices.buscarUsuariosPorId(id);
+            const usuario = await usuariosServices.buscarUsuarioPorId(id);
 
             if(!usuario){
                 return res.status(404).json(( [erro] `Usuário ${id} não encontrado.`));
@@ -22,7 +22,7 @@
             res.status(200).json({usuario});
 
         } catch (erro) {
-            res.status(500).json({ erro: "Erro interno ao buscar os usuarios"});
+            res.status(500).json({ erro: "Erro2 interno ao buscar os usuarios"});
         }
     };
 
