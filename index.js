@@ -1,8 +1,17 @@
 const express = require('express');
 const app = express();
 const rotas = require("./src/routes/index.routes");
+const {logger} = require('./src/middlewares/main.middlewares')
 
 app.use(express.json());
+
+app.use((req, res, next) => { 
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    next();
+});
+
+rotas.use(logger)
+
 app.use(rotas)
 
 //Registro das notas

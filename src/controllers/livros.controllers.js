@@ -26,4 +26,22 @@
             }
         };
 
-    module.exports = {listarLivros, buscarlivrosPorId};
+        const criarLivro = async (req, res) => {
+        //Extrai os dados do corpo a requisição
+            try {
+                const {titulo, autor} = req.body;
+                const novoLivro = await livrosServices.criarLivro({titulo, autor});
+
+        //201-Created - status correto para criação bem sucedida
+                res.status(201).json({
+                    mensagem: 'Livro cadastrado com sucesso!',
+                    livro: novoLivro,
+            });
+
+        } catch (erro) {
+        //Se o service lançou um erro de validação, retornamos 400
+            res.status(400).json({ erro: erro.message });
+        }
+    };
+
+    module.exports = {listarLivros, buscarlivrosPorId, criarLivro};

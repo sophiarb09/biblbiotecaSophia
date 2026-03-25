@@ -28,4 +28,17 @@
         return livro || null ;
     }
 
-    module.exports = { listarTodosLivros, buscarLivroPorId };
+    const criarLivro = async ({ titulo, autor}) => {
+                if (!titulo || !autor) {
+                    throw new Error ('titulo e autor são obrigatórios');
+                }
+                const novoLivro = {
+                    id: acervo.length + 1,
+                    titulo,
+                    autor,
+                };
+                acervo.push(novoLivro);
+                return novoLivro;
+            };
+
+    module.exports = { listarTodosLivros, buscarLivroPorId, criarLivro };
