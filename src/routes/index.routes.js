@@ -2,13 +2,7 @@ const express = require('express');
 const router = express.Router();
 const livrosRoutes = require('./livros.routes');
 const usuariosRoutes = require('./usuarios.routes');
-const autenticar = require('../middlewares/main.middlewares');
-
-router.use(autenticar);
-
-router.use('/livros', livrosRoutes);
-router.use('/usuarios', usuariosRoutes);
-
+const autenticar = require('../middlewares/auth.middleware');
 
 router.get('/', (req, res) => {
     res.json({ 
@@ -16,6 +10,11 @@ router.get('/', (req, res) => {
         status: 'Online'
     });
 });
+
+router.use(autenticar);
+
+router.use('/livros', livrosRoutes);
+router.use('/usuarios', usuariosRoutes);
 
 router.use((req, res) => {
     res
