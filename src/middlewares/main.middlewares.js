@@ -2,4 +2,6 @@ const logger = require('./logger.middlewares');
 
 const errorHandler = require('./errorHandler.middlewares');
 
-module.exports = {logger, errorHandler};
+const autenticar = require('./auth.middlerware');
+
+module.exports = {logger, errorHandler, autenticar};

@@ -1,11 +1,14 @@
 const express = require('express');
 const router = express.Router();
-
 const livrosRoutes = require('./livros.routes');
 const usuariosRoutes = require('./usuarios.routes');
+const autenticar = require('../middlewares/main.middlewares');
+
+router.use(autenticar);
 
 router.use('/livros', livrosRoutes);
 router.use('/usuarios', usuariosRoutes);
+
 
 router.get('/', (req, res) => {
     res.json({ 
