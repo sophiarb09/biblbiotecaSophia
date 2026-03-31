@@ -1,3 +1,5 @@
 const logger = require('./logger.middlewares');
 
-module.exports = {logger};
+const errorHandler = require('./errorHandler.middlewares');
+
+module.exports = {logger, errorHandler};

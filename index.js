@@ -1,7 +1,8 @@
 const express = require('express');
 const app = express();
 const rotas = require("./src/routes/index.routes");
-const {logger} = require('./src/middlewares/main.middlewares')
+const { logger, errorHandler } = require('./src/middlewares/main.middlewares');
+
 
 app.use(express.json());
 
@@ -13,6 +14,8 @@ app.use((req, res, next) => {
 rotas.use(logger)
 
 app.use(rotas)
+
+app.use(errorHandler);
 
 //Registro das notas
 
