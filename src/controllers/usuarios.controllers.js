@@ -22,7 +22,7 @@
             res.status(200).json({usuario});
 
         } catch (erro) {
-            res.status(500).json({ erro: "Erro2 interno ao buscar os usuarios"});
+            res.status(500).json({ erro: "Erro interno ao buscar os usuarios"});
         }
     };
 

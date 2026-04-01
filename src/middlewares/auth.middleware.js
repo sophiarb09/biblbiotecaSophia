@@ -1,4 +1,6 @@
-const CHAVE_ACESSO = 'biblioteca-ralph-teddy-2025';
+const validarContentType = require("./contentType.middleware");
+
+const CHAVE_ACESSO = 'Biblioteca-ralph-teddy';
 
 const autenticar = (req, res, next) => {
   const authHeader = req.headers['authorization'];
@@ -10,7 +12,10 @@ const autenticar = (req, res, next) => {
     });
   }
 
-  const token = authHeader.split(' ')[1];
+  const token = authHeader.split(' ')[1].trim(); // EXTRAI O TOKEN
+
+  console.log('Token recebido:', token); // LOG PARA DEBUG
+  console.log('Chave de acesso esperada:', CHAVE_ACESSO); // LOG PARA DEBUG
 
   if (token !== CHAVE_ACESSO) {
     return res.status(403).json({
@@ -20,4 +25,4 @@ const autenticar = (req, res, next) => {
 
   next(); // TOKEN VÁLIDO — LIBERA A PASSAGEM
 };
-module.exports = autenticar;
+module.exports = {autenticar, validarContentType};
