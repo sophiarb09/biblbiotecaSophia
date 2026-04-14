@@ -1,32 +1,22 @@
-//Array de livros
-    const acervo = [
-        {
-            id: 1,
-            titulo: "Anne de Green Gables",
-            autor: "Lucy Maud Montgomery",
-            disponivel: true,
-        },
-
-        {
-            id: 2,
-            titulo: "A culpa é das estrelas",
-            autor: "John Green",
-            disponivel: true,
-        },
-    ];
-
+const pool = require('../database/connection');
 
 //Lista todos os livros
     const listarTodosLivros = async () => {
-        return acervo;
-    };
+        try {
+            const result = await pool.query('SELECT * FROM livros ORDER BY id');
+            return result.rows;
 
+    } catch (error) {
+        console.error('Erro ao listar os livros:', error);
+        throw error;
+    }
+    };
 
 //buscar livro pelo id
     const buscarLivroPorId = async (id) => {
-        const livro = acervo.find((item) => item.id === Number(id));
-        return livro || null ;
-    }
+        const resultado = await pool.query('SELECT * FROM livros WHERE id = $1', [Number(id)]);
+        return resultado.rows[0];
+    };
 
     const criarLivro = async ({ titulo, autor}) => {
                 if (!titulo || !autor) {

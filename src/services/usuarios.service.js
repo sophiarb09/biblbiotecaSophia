@@ -1,30 +1,19 @@
-    const usuarios = [
-        {
-            id: 1,
-            nome: "Ellie Williams",
-            email: "ellie@gmail.com",
-        },
-
-        {
-            id: 2,
-            nome: "Joel Miller",
-            email: "joel@gmail.com",
-        },
-
-        {
-            id: 3,
-            nome: "Sarah Miller",
-            email: "sarah@gmail.com",
-        },
-    ]; 
+const pool = require('../database/connection');
 
         const listarTodosUsuarios = async () => {
-            return usuarios;
-        };
+            try {
+            const result = await pool.query('SELECT * FROM usuarios ORDER BY id');
+            return result.rows;
+
+        } catch (error) {
+            console.error('Erro ao listar os usuarios:', error);
+            throw error;
+        }
+    };
         
         const buscarUsuarioPorId = async (id) => {
-                const usuario = usuarios.find((user) => user.id === Number(id));
-                return usuario || null ;
+                const resul = await pool.query('SELECT * FROM usuarios WHERE id = $1', [Number(id)]);
+                return resul.rows[0];
             }
         
 

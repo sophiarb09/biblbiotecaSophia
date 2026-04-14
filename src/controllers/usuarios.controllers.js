@@ -1,4 +1,4 @@
-    const usuariosServices = require("../services/usuarios.service");
+const usuariosServices = require("../services/usuarios.service");
 
     const listarUsuarios = async (req, res) => {
         try {

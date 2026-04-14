@@ -1,0 +1,5 @@
+DB_HOST = localhost //endereço do banco de dados
+DB_PORT = 5433 //porta do banco de dados
+DB_NAME = bibliotecasophia //nome do banco de dados
+DB_USER = postgre //usuario do banco de dados
+DB_SENHA = senai //senha do banco de dados
