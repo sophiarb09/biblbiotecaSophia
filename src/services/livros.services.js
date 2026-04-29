@@ -18,17 +18,31 @@ const pool = require('../database/connection');
         return resultado.rows[0];
     };
 
-    const criarLivro = async ({ titulo, autor}) => {
-                if (!titulo || !autor) {
-                    throw new Error ('titulo e autor são obrigatórios');
-                }
-                const novoLivro = {
-                    id: acervo.length + 1,
-                    titulo,
-                    autor,
-                };
-                acervo.push(novoLivro);
-                return novoLivro;
-            };
+//criar um novo livro
+    const criarLivro = async ({ titulo, autor, isbn, anoPublicacao, categoria_id}) => {
+        try {
+            const query = `INSERT INTO livros (
+            titulo, 
+            autor, 
+            isbn, 
+            ano_publicacao, 
+            categoria_id
+            ) VALUES ($1, $2, $3, $4, $5) RETURNING *` ;
+            const result = await pool.query(query, [
+              titulo, 
+              autor, 
+              isbn, 
+              anoPublicacao, 
+              categoria_id,
+            ]);
+            return result.rows[0];
+        } catch (error) {
+           if (error.code === '23505') {
+            const error = new Error('ISBN já cadastrado no sistema!');
+            error.status = 400;
+            throw error;
+        }
+    }
+};
 
     module.exports = { listarTodosLivros, buscarLivroPorId, criarLivro };
